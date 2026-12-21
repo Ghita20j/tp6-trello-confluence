@@ -1,72 +1,43 @@
-# Advanced Fun App
+# TP6 — Collaborer avec Trello et Confluence
 
-TP du 15/12/2026 : fonctionnalités avancées sous Flutter (micro, caméra, GPS, Maps, Bluetooth, NFC).
+**Module DevOps — Pr. Imane Chlioui (EMSI)**
+**Étudiante :** Ghita Jourane — scénario fil rouge : projet **RoomBook**
 
-## But
+| Outil | Adresse |
+|---|---|
+| Tableau Trello | https://trello.com/b/UhjBmS1u/roombook-sprint-1 |
+| Espace Confluence | https://gjourane.atlassian.net/wiki/spaces/ROOM/overview |
 
-Être capable d'intégrer des fonctionnalités avancées dans une application Flutter.
+Travail réalisé seule : tous les rôles (Product Owner, Scrum Master, développeuse, rédactrice) ont été assumés par la même personne. Captures dans [`captures/`](captures).
 
-## Conception
+## Partie 1 — Trello
+- Tableau **RoomBook – Sprint 1**, visibilité *Espace de travail*.
+- Flux en 5 listes : **Backlog → À faire (Sprint) → En cours → En revue → Terminé**.
+- 8 cartes rédigées en user stories, étiquettes **Front**, **Back**, **Bug**, **Doc**, **DevOps**.
+- Carte « Se connecter » enrichie : description avec critères d'acceptation, checklist *Définition de terminé* (3 éléments), échéance, commentaire avec mention, lien vers la page Confluence *Exigences produit*.
+- **Automatisation** :
+  1. *Quand une carte est déplacée dans « Terminé » → marquer la carte comme terminée et cocher tous les éléments de la checklist « Définition de terminé ».*
+  2. *Quand une carte est ajoutée à « En cours » → le membre qui l'a déplacée rejoint la carte.*
+- Sprint planifié (cartes priorisées puis déplacées dans *À faire (Sprint)*, membres assignés), avancement simulé jusqu'à *Terminé* (checklist 3/3 cochée automatiquement), filtres, historique *Activité*, Power-Up Calendrier.
 
-L'écran principal contient :
+### Question : pourquoi une liste « En revue » distincte de « En cours » ?
+Une carte terminée par le développeur n'est pas encore validée : le code doit être relu par un autre membre avant d'être considéré comme fini. La liste « En revue » correspond à la **pull request** vue dans le cours Git : le développeur ouvre la PR et déplace la carte en revue ; le relecteur approuve et fusionne, puis déplace la carte dans « Terminé ». Elle rend visible le travail en attente de relecture.
 
-- un **Drawer** : en-tête de profil, puis Micro, Caméra, GPS, Maps, Bluetooth et NFC ;
-- une **BottomNavigationBar** (BNB) à 4 onglets : Accueil, Caméra, Maps, Profil.
+## Partie 2 — Confluence (espace `ROOM`)
+Arborescence :
+- **RoomBook** (accueil) : présentation, tableau de l'équipe, liens utiles (GitHub, Trello), pages enfants, règles de fonctionnement
+  - **Spécifications** → *Exigences produit* (modèle, statut EN REVUE, contexte, exigences avec priorités Must / Should / Nice to have), *User stories du sprint 1*
+  - **Architecture** → *Schéma de la base de données*
+  - **Réunions** → *2026-12-17 · Sprint planning* (participants, objectifs, décisions, tâches assignées et datées), *2026-12-21 · Post-mortem double réservation*
+  - **Décisions** → *Choix de la base de données* (contexte, comparaison PostgreSQL / MySQL / MongoDB, décision : PostgreSQL 16)
+  - **Guides techniques** → *Installer le projet en local* (sommaire, prérequis, 4 étapes avec blocs de code Bash, avertissement sur les secrets, section dépliable « Problèmes fréquents »)
+- Collaboration : commentaire en ligne résolu, commentaire de page, historique des versions, suivi de page.
 
-| Fonctionnalité | Package | Ce que fait la page |
-|---|---|---|
-| Micro | `record`, `audioplayers`, `path_provider` | Enregistre un son et le réécoute |
-| Caméra | `image_picker` | Prend une photo ou en choisit une dans la galerie |
-| GPS | `geolocator` | Affiche latitude, longitude, altitude et précision |
-| Maps | `flutter_map`, `latlong2` | Affiche OpenStreetMap et la position (sans clé API) |
-| Bluetooth | `flutter_blue_plus` | Liste les appareils BLE à proximité |
-| NFC | `nfc_manager` | Lit l'identifiant d'un tag |
+## Partie 3 — Relier Trello et Confluence
+- Tableau Trello affiché dans la page d'accueil Confluence (Smart Link).
+- Lien de la page *Exigences produit* dans la carte « Se connecter ».
+- Règles de fonctionnement de l'équipe formalisées sur la page d'accueil.
 
-## Structure
-
-```
-lib/
-  main.dart                      point d'entrée
-  features.dart                  liste des 6 fonctionnalités
-  widgets/app_drawer.dart        Drawer
-  services/location_service.dart position et permissions (GPS + Maps)
-  pages/
-    home_shell.dart              AppBar, Drawer, BNB
-    micro_page.dart
-    camera_page.dart
-    gps_page.dart
-    maps_page.dart
-    bluetooth_page.dart
-    nfc_page.dart
-```
-
-## Installation
-
-1. Créer le projet :
-
-```bash
-flutter create advanced_fun_app --org com.ghitajourane
-cd advanced_fun_app
-```
-
-2. Ajouter les packages :
-
-```bash
-flutter pub add record audioplayers path_provider image_picker geolocator flutter_map latlong2 flutter_blue_plus nfc_manager
-```
-
-3. Copier `lib/`, `test/`, `android/` et `README.md` dans le projet en remplaçant les fichiers existants.
-
-4. Lancer sur un téléphone Android :
-
-```bash
-flutter run
-```
-
-## Permissions Android
-
-Elles sont déclarées dans `android/app/src/main/AndroidManifest.xml` : `INTERNET`, `RECORD_AUDIO`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` et `NFC`.
-
-## Test
-
-Le Bluetooth et le NFC demandent un vrai téléphone. Sur Android 11 et moins, la localisation doit être activée pour le scan Bluetooth. L'application est configurée pour Android uniquement.
+## Partie 4 — Bug en production
+- Carte **Bug : double réservation d'une salle** (étiquette Bug, étapes de reproduction, résultat attendu / obtenu, échéance à 48 h, assignée), placée en haut du sprint puis menée jusqu'à *Terminé*.
+- Page **post-mortem** factuelle : chronologie, cause probable (vérification et enregistrement non atomiques), correction (contrainte d'unicité + transaction), actions préventives (test automatisé de réservations simultanées). Liens croisés entre la carte et la page.
